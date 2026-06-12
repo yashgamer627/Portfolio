@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Priyanshu Tomar - Software Engineer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Harmony (Slate & Muted Blue) -->
+    <!-- Application Structure Plan: The application is designed as an interactive portfolio/resume builder, transforming the static markdown resume into an engaging single-page experience. It uses a top navigation bar for easy access to thematic sections: Summary, Skills (with an interactive chart), a filterable Projects gallery, a chronological Experience/Education timeline, and an Extracurriculars section. This structure was chosen to allow a user (e.g., a recruiter) to quickly navigate and dynamically explore the candidate's qualifications, focusing on areas of interest (like specific project types), which is more effective and user-friendly than reading a static document. -->
+    <!-- Visualization & Content Choices: Summary: Text -> Inform -> Standard HTML -> Static -> Clear intro. Skills: List of skills -> Compare/Inform -> Polar Area Chart (Chart.js) + HTML List -> Hover tooltips -> Visually engaging breakdown of skill distribution. Projects: List of projects -> Organize/Explore -> Filterable Cards (HTML/CSS/JS) -> Click filters -> Allows users to find relevant proof of work quickly. Education/Experience: List of events -> Show Change -> Vertical Timeline (HTML/CSS) -> Scrolling -> Better visual storytelling of career progression. NO SVG/Mermaid used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .nav-link {
+            transition: color 0.3s;
+        }
+        .nav-link.active {
+            color: #2563eb; /* blue-600 */
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="text-slate-700">
+
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold text-slate-800">Priyanshu Tomar</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#summary" class="nav-link text-slate-600 hover:text-blue-600">Summary</a>
+                <a href="#skills" class="nav-link text-slate-600 hover:text-blue-600">Skills</a>
+                <a href="#projects" class="nav-link text-slate-600 hover:text-blue-600">Projects</a>
+                <a href="#timeline" class="nav-link text-slate-600 hover:text-blue-600">Timeline</a>
+                <a href="#activities" class="nav-link text-slate-600 hover:text-blue-600">Activities</a>
+            </div>
+            <div class="md:hidden">
+                <select id="mobile-nav" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+                    <option value="#summary">Summary</option>
+                    <option value="#skills">Skills</option>
+                    <option value="#projects">Projects</option>
+                    <option value="#timeline">Timeline</option>
+                    <option value="#activities">Activities</option>
+                </select>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <section id="summary" class="mb-24 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-800 mb-4">Software Engineering Candidate</h1>
+            <p class="text-lg text-slate-600 max-w-3xl mx-auto">
+                Motivated and detail-oriented B.Tech second-year student specializing in AI&DS, with a solid foundation in core engineering principles and a passion for learning. Skilled in C, Python, Java (basic), Data Structures and Algorithms, HTML, CSS, etc, with hands-on experience from academic projects and online courses. Strong team player with effective time management, eager to apply knowledge in real-world engineering challenges.
+            </p>
+            <div class="mt-8 flex justify-center space-x-4">
+                <a href="mailto:priyanshuutomarr69@gmail.com" class="bg-blue-600 text-white font-semibold px-6 py-3 rounded-lg shadow-md hover:bg-blue-700 transition">Email Me</a>
+                <a href="tel:+917408943847" class="bg-blue-600 text-white font-semibold px-6 py-3 rounded-lg shadow-md hover:bg-blue-700 transition">Call Me</a>
+                <a href="https://www.linkedin.com/in/priyanshutomar69/" target="_blank" class="bg-slate-800 text-white font-semibold px-6 py-3 rounded-lg shadow-md hover:bg-slate-900 transition">LinkedIn</a>
+            </div>
+        </section>
+
+        <section id="skills" class="mb-24">
+            <h2 class="text-3xl font-bold text-center text-slate-800 mb-4">Technical Skillset</h2>
+            <p class="text-center text-slate-600 max-w-2xl mx-auto mb-12">This section provides a visual and detailed breakdown of my technical abilities. The chart highlights my proficiency across key areas of computer science, from programming languages to core theoretical concepts. You can hover over the chart segments for more details. This visualization helps to quickly grasp the breadth and depth of my skills relevant to modern software engineering roles.</p>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="chart-container">
+                    <canvas id="skillsChart"></canvas>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="font-semibold text-lg text-slate-800 mb-2">Programming Languages</h3>
+                        <p class="text-slate-600">C, C++, Python, Java (basic), HTML, CSS, JavaScript</p>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-lg text-slate-800 mb-2">Core CS Fundamentals</h3>
+                        <p class="text-slate-600">Data Structures and Algorithms (DSA), Software Design</p>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-lg text-slate-800 mb-2">Data & AI</h3>
+                        <p class="text-slate-600">AI&DS Specialization, Basic SQL and Database Management</p>
+                    </div>
+                     <div>
+                        <h3 class="font-semibold text-lg text-slate-800 mb-2">Tools & Operating Systems</h3>
+                        <p class="text-slate-600">Unix/Linux, MS Office & Excel</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="mb-24">
+            <h2 class="text-3xl font-bold text-center text-slate-800 mb-4">Project Showcase</h2>
+            <p class="text-center text-slate-600 max-w-2xl mx-auto mb-8">This section presents a collection of my key software engineering projects. To explore my hands-on experience, use the filters below to highlight projects based on specific technologies and domains. Each project demonstrates my ability to apply theoretical knowledge to build practical, real-world solutions.</p>
+            <div id="project-filters" class="flex flex-wrap justify-center gap-2 mb-12">
+                <button class="filter-btn active px-4 py-2 bg-blue-600 text-white font-semibold rounded-full text-sm" data-filter="all">All</button>
+                <button class="filter-btn px-4 py-2 bg-white text-slate-600 font-semibold rounded-full text-sm border border-slate-300 hover:bg-slate-100" data-filter="ai">AI&DS</button>
+                <button class="filter-btn px-4 py-2 bg-white text-slate-600 font-semibold rounded-full text-sm border border-slate-300 hover:bg-slate-100" data-filter="web">Web Development</button>
+                <button class="filter-btn px-4 py-2 bg-white text-slate-600 font-semibold rounded-full text-sm border border-slate-300 hover:bg-slate-100" data-filter="smart-home">Smart Home</button>
+            </div>
+
+            <div id="project-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="project-card bg-white p-6 rounded-lg shadow-md transition hover:shadow-xl hover:-translate-y-1" data-tags='["ai", "web", "smart-home"]'>
+                    <h3 class="font-bold text-xl text-slate-800 mb-2">Material Masters (Smart Home Building Solutions)</h3>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="text-xs font-semibold bg-blue-100 text-blue-800 px-2 py-1 rounded-full">AI&DS</span>
+                        <span class="text-xs font-semibold bg-green-100 text-green-800 px-2 py-1 rounded-full">Web Development</span>
+                        <span class="text-xs font-semibold bg-purple-100 text-purple-800 px-2 py-1 rounded-full">Smart Home</span>
+                    </div>
+                    <ul class="text-slate-600 space-y-2 list-disc list-inside">
+                        <li>Designed and developed a smart home building solution leveraging AI principles.</li>
+                        <li>Implemented core functionalities for [mention specific features, e.g., automated climate control, security monitoring].</li>
+                        <li>Utilized [mention specific technologies, e.g., HTML, CSS, JavaScript for frontend, Python for backend logic].</li>
+                        <li>(Please replace these with specific details about your project, including technologies used, challenges faced, and your contributions.)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="timeline" class="mb-24">
+            <h2 class="text-3xl font-bold text-center text-slate-800 mb-4">Education & Experience Timeline</h2>
+            <p class="text-center text-slate-600 max-w-2xl mx-auto mb-12">This timeline charts my academic journey, highlighting key milestones in my education. It provides a chronological overview of my development as a computer science student, from foundational coursework to specialization in AI&DS.</p>
+            <div class="relative max-w-2xl mx-auto">
+                <div class="absolute left-1/2 w-0.5 h-full bg-slate-300 -translate-x-1/2"></div>
+                
+                <div class="relative mb-8">
+                    <div class="flex items-center">
+                        <div class="w-1/2 pr-8 text-right">
+                            <h3 class="font-bold text-lg text-slate-800">Bachelor of Technology (B.TECH)</h3>
+                            <p class="text-sm text-slate-500">Pranveer Singh Institute of Technology (PSIT)</p>
+                            <p class="text-sm text-slate-500">Specialization: AI&DS</p>
+                        </div>
+                        <div class="w-10 h-10 bg-blue-600 rounded-full absolute left-1/2 -translate-x-1/2 flex items-center justify-center text-white font-bold">E</div>
+                        <div class="w-1/2 pl-8">
+                             <p class="text-sm font-semibold text-slate-600">2023 - Expected 2027</p>
+                             <p class="text-sm text-slate-600">Aggregate: 70% | CGPA: 6.5</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="activities" class="mb-16">
+            <h2 class="text-3xl font-bold text-center text-slate-800 mb-4">Extracurriculars & Leadership</h2>
+            <p class="text-center text-slate-600 max-w-2xl mx-auto mb-12">Beyond academics, I am actively involved in the tech community. This section highlights my participation in clubs, hackathons, and competitive programming, showcasing my passion for technology, teamwork, and continuous learning. (Please update with your specific activities.)</p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg border border-slate-200">
+                    <h3 class="font-bold text-lg text-slate-800">Coding Club - Member</h3>
+                    <p class="text-slate-600 mt-2">Participated in coding challenges and learning sessions, enhancing problem-solving skills.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg border border-slate-200">
+                    <h3 class="font-bold text-lg text-slate-800">Tech Fest Volunteer</h3>
+                    <p class="text-slate-600 mt-2">Assisted in organizing and managing technical events, improving organizational and communication skills.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg border border-slate-200">
+                    <h3 class="font-bold text-lg text-slate-800">Online Course Completion</h3>
+                    <p class="text-slate-600 mt-2">Completed several online courses in [mention topics, e.g., advanced Python, machine learning fundamentals] to expand knowledge.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-800 text-slate-300 py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2024 Priyanshu Tomar. This is a portfolio representation.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const skillsChartCtx = document.getElementById('skillsChart').getContext('2d');
+            const skillsChart = new Chart(skillsChartCtx, {
+                type: 'polarArea',
+                data: {
+                    labels: ['Programming Languages', 'Data Structures & Algos', 'AI & Data Science', 'Web Development', 'Tools & OS'],
+                    datasets: [{
+                        label: 'Skill Proficiency',
+                        data: [90, 85, 80, 70, 75], // Estimated proficiency scores
+                        backgroundColor: [
+                            'rgba(37, 99, 235, 0.6)', // blue-600
+                            'rgba(29, 78, 216, 0.6)', // blue-700
+                            'rgba(30, 64, 175, 0.6)', // blue-800
+                            'rgba(30, 58, 138, 0.6)', // blue-900
+                            'rgba(55, 65, 81, 0.6)', // gray-700
+                        ],
+                        borderColor: 'rgba(255, 255, 255, 0.7)',
+                        borderWidth: 1,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: {
+                                color: 'rgba(0, 0, 0, 0.1)'
+                            },
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.1)'
+                            },
+                            pointLabels: {
+                                font: {
+                                    size: 14,
+                                    family: "'Inter', sans-serif"
+                                },
+                                color: '#334155' // slate-700
+                            },
+                            ticks: {
+                                backdropColor: 'transparent',
+                                color: '#475569' // slate-600
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                 font: {
+                                    size: 14,
+                                    family: "'Inter', sans-serif"
+                                 },
+                                 color: '#334155'
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.r !== null) {
+                                        label += context.parsed.r + '% proficiency';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    filterButtons.forEach(btn => btn.classList.remove('active', 'bg-blue-600', 'text-white'));
+                    filterButtons.forEach(btn => btn.classList.add('bg-white', 'text-slate-600'));
+                    
+                    button.classList.add('active', 'bg-blue-600', 'text-white');
+                    button.classList.remove('bg-white', 'text-slate-600');
+
+                    const filter = button.dataset.filter;
+
+                    projectCards.forEach(card => {
+                        const tags = JSON.parse(card.dataset.tags);
+                        if (filter === 'all' || tags.includes(filter)) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            const mobileNav = document.getElementById('mobile-nav');
+            mobileNav.addEventListener('change', () => {
+                window.location.href = mobileNav.value;
+            });
+            
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.5
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
